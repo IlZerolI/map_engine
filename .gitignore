@@ -53,3 +53,7 @@ desktop.ini
 .cache/
 .freebuff/
 .vscode/settings.json
+.env
+.env.*
+!.env.example
+.azure/

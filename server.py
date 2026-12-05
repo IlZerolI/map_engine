@@ -21,8 +21,13 @@ import time
 from pathlib import Path
 
 # Configuration
-PORT = int(os.environ.get("MAP_ENGINE_PORT", "8000"))
-HOST = "127.0.0.1"
+PORT = int(os.environ.get("PORT", os.environ.get("MAP_ENGINE_PORT", "8000")))
+HOST = os.environ.get("MAP_ENGINE_HOST", "127.0.0.1")
+ALLOWED_CORS_ORIGINS = frozenset(
+    origin.strip().rstrip("/")
+    for origin in os.environ.get("MAP_ENGINE_ALLOWED_ORIGINS", "").split(",")
+    if origin.strip()
+)
 PROJECT_ROOT = Path(__file__).parent
 STATIC_DIR = PROJECT_ROOT / "static"
 
@@ -70,6 +75,14 @@ def _search_cache_put(key, payload):
                 _SEARCH_CACHE.pop(old_key, None)
         _SEARCH_CACHE[key] = (time.time(), payload)
 _GZIP_CACHE = {}
+
+
+def _cors_headers(origin):
+    """Return CORS headers only for explicitly configured browser origins."""
+    headers = {"Vary": "Origin"}
+    if origin and origin.rstrip("/") in ALLOWED_CORS_ORIGINS:
+        headers["Access-Control-Allow-Origin"] = origin
+    return headers
 
 
 def _read_file(path):
@@ -893,9 +906,10 @@ class OptimizedHandler(http.server.SimpleHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(body)))
-        self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("Timing-Allow-Origin", "*")
         self.send_header("Cross-Origin-Opener-Policy", "same-origin")
+        for name, value in _cors_headers(self.headers.get("Origin")).items():
+            self.send_header(name, value)
         if headers:
             for k, v in headers.items():
                 self.send_header(k, v)
@@ -1073,6 +1087,48 @@ class OptimizedHandler(http.server.SimpleHTTPRequestHandler):
             self._send_json(status, body, headers)
             return
         self.send_error(405, "Method Not Allowed")
+
+    def do_OPTIONS(self):
+        path, _ = self._parse_params()
+        if not path.startswith("/api/"):
+            self.send_error(404, "Not Found")
+            return
+
+        origin = self.headers.get("Origin")
+        if origin and origin.rstrip("/") not in ALLOWED_CORS_ORIGINS:
+            self._send_json(
+                403,
+                json.dumps({"detail": "Origin is not allowed"}).encode(),
+            )
+            return
+
+        requested_method = self.headers.get("Access-Control-Request-Method", "").upper()
+        if requested_method and requested_method not in {"GET", "POST"}:
+            self._send_json(
+                403,
+                json.dumps({"detail": "Requested method is not allowed"}).encode(),
+            )
+            return
+
+        requested_headers = {
+            header.strip().lower()
+            for header in self.headers.get("Access-Control-Request-Headers", "").split(",")
+            if header.strip()
+        }
+        if requested_headers - {"content-type", "authorization"}:
+            self._send_json(
+                403,
+                json.dumps({"detail": "Requested headers are not allowed"}).encode(),
+            )
+            return
+
+        self.send_response(204)
+        for name, value in _cors_headers(origin).items():
+            self.send_header(name, value)
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Max-Age", "600")
+        self.end_headers()
 
 
 class ReusableTCPServer(socketserver.TCPServer):

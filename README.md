@@ -148,3 +148,30 @@ The `main` branch workflow publishes the frontend from `static/` at
 Pages. After deploying the API, set the repository Actions variable
 `MAP_ENGINE_API_BASE_URL` to its HTTPS origin and allow
 `https://ilzeroli.github.io` in the API's CORS configuration.
+
+### Preparing the API container
+
+`Dockerfile` packages `server.py` and `static/` for a container host. The
+container listens on `0.0.0.0:8000`; local runs remain bound to loopback by
+default. Set `MAP_ENGINE_ALLOWED_ORIGINS=https://ilzeroli.github.io` on the API
+host to permit browser requests from the Pages site. CORS limits which browser
+origins can read responses; it is not API authentication or rate limiting.
+
+The AZD/Bicep files under `infra/` define a scale-to-zero Container App, an
+authenticated ACR, a user-assigned identity, and Log Analytics. The Bicep image
+parameter has a temporary hello-world default so provisioning can complete;
+`azd up` must finish its build/deploy phase to replace it with this project's
+API image. Do not stop after provisioning. Scaling to zero does not eliminate
+the registry or log-ingestion charges, so review current Azure pricing before
+creating resources.
+
+Do not commit provider credentials. Put server-side credentials in the hosting
+platform's secret settings, then add backend handlers that read those secrets.
+Google Maps browser keys and Cesium Ion tokens used by the static frontend
+cannot be hidden from visitors; restrict them to the Pages referrer, enable
+only the required APIs, and set provider-side quotas.
+
+The current Python server implements only a subset of the `/api/*` routes used
+by the frontend. Containerizing it does not add missing endpoints or enable
+paid provider integrations; those need to be implemented and configured
+separately before all live-data features will work.
