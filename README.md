@@ -175,3 +175,13 @@ The current Python server implements only a subset of the `/api/*` routes used
 by the frontend. Containerizing it does not add missing endpoints or enable
 paid provider integrations; those need to be implemented and configured
 separately before all live-data features will work.
+
+### Render free-tier deployment
+
+`render.yaml` defines a free Docker web service in Frankfurt with a `/health`
+check and CORS limited to the GitHub Pages origin. To create it, sign in to
+Render, create a Blueprint from this repository's `main` branch, review the
+service as **Free**, and apply it. The generated `onrender.com` URL is the API
+origin; add that URL as the GitHub Actions repository variable
+`MAP_ENGINE_API_BASE_URL` to route frontend `/api/*` calls to it. Do not put
+provider secrets in this Blueprint or in GitHub Pages.

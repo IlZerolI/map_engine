@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: map-engine-api
+    runtime: docker
+    region: frankfurt
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: MAP_ENGINE_ALLOWED_ORIGINS
+        value: https://ilzeroli.github.io
