@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Map Engine — favicon.
+
+  A DEDICATED 16px-optimised mark, not a copy of logo.svg. At 16px the full
+  graticule of the logo turns to grey mush: the thin latitude lines and the
+  outer longitude ellipse collapse into each other and the whole thing reads
+  as a smudge. So the favicon keeps only what survives:
+
+    · the sphere outline at full weight
+    · ONE bold equator
+    · the locator crosshair
+
+  Everything else is dropped deliberately. Fewer, heavier strokes read as a
+  deliberate mark at tab size; more, thinner strokes read as dirt.
+
+  The ink background is baked in because a tab strip can be either light or
+  dark and an unfilled orange outline would vanish on a light one.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-labelledby="me-fav-title">
+ <title id="me-fav-title">Map Engine</title>
+
+  <!-- Baked background so the mark holds on light AND dark tab strips. -->
+ <rect width="32" height="32" rx="7" fill="#05060b"/>
+
+ <g fill="none" stroke-linecap="round">
+    <!-- Sphere: the one shape that must survive 16px. -->
+    <circle cx="16" cy="16" r="10.5" stroke="#ff8a3d" stroke-width="2.2"/>
+    <!-- Single bold equator. -->
+    <path d="M5.5 16h21" stroke="#ffb173" stroke-width="2"/>
+ </g>
+
+  <!-- Locator crosshair, thickened for small size. -->
+ <g stroke="#ffb173" stroke-linecap="round" stroke-width="2.4">
+    <path d="M16 11.2v2.6"/>
+    <path d="M16 18.2v2.6"/>
+    <path d="M11.2 16h2.6"/>
+    <path d="M18.2 16h2.6"/>
+ </g>
+
+ <circle cx="16" cy="16" r="1.9" fill="#ffb173"/>
+</svg>

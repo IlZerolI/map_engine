@@ -1,0 +1,6 @@
+fastapi==0.115.0
+starlette>=0.37,<0.38
+uvicorn[standard]==0.30.0
+pillow==10.4.0
+aiofiles==24.1.0
+aiohttp==3.14.3

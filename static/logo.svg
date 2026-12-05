@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Map Engine — brand mark.
+
+  Replaces the previous mark, which was literally an eye (its paths were named
+  `outer_eye`, `inner_eye`, `globe_cage`). An eye reads as surveillance; this
+  says what the product actually is. The old file is kept alongside as
+  `logo-eye.legacy.svg`.
+
+  What it is: a sphere reduced to its meridians — longitude arcs and latitude
+  lines — with a locator crosshair at the centre. That is the standard
+  cartographic graticule, so it reads as "map" at a glance, including small,
+  which a photographic globe or a lens would not.
+
+  ⚠ THE `#globe` AND `#globe_cage` IDs ARE A CONTRACT, NOT DECORATION.
+  logoGaze.js fetches this file, inlines it into the title bar and the loading
+  screen, and translates exactly the two nodes carrying those ids as the
+  pointer moves. They are kept intentionally (the old mark used the same two
+  names) so the gaze effect survives this redesign:
+
+    #globe_cage -> the sphere outline + graticule (the "cage" of the sphere)
+    #globe      -> the locator crosshair at the centre
+
+  If either id is dropped, logoGaze.js degrades silently via `.filter(Boolean)`
+  and the logo simply stops tracking the cursor — it will not throw, so the
+  breakage is invisible unless you look for it.
+
+  Colours are literal hex, NOT `currentColor` or CSS vars, because this file is
+  ALSO the favicon source and is loaded outside the stylesheet context. Kept in
+  sync with the Ember palette in theme.css by hand:
+    accent      #ff8a3d
+    accent cool #ffb173
+
+  Fits a 64x64 box with margin, so it stays crisp at favicon sizes.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="me-logo-title">
+ <title id="me-logo-title">Map Engine</title>
+
+  <!-- Sphere outline + graticule. Translated by logoGaze.js. -->
+ <g id="globe_cage" fill="none" stroke-linecap="round">
+    <circle cx="32" cy="32" r="24" stroke="#ff8a3d" stroke-width="2.4"/>
+
+    <!-- Longitude arcs. The outer pair are ellipses so the sphere reads as a
+         sphere rather than as a flat target. -->
+    <ellipse cx="32" cy="32" rx="11" ry="24" stroke="#ff8a3d" stroke-width="1.6" opacity="0.85"/>
+    <ellipse cx="32" cy="32" rx="19.5" ry="24" stroke="#ff8a3d" stroke-width="1.2" opacity="0.45"/>
+
+    <!-- Two latitude lines only, so the mark stays open when small. -->
+    <path d="M10.2 23.5h43.6" stroke="#ff8a3d" stroke-width="1.4" opacity="0.6"/>
+    <path d="M10.2 40.5h43.6" stroke="#ff8a3d" stroke-width="1.4" opacity="0.6"/>
+
+    <!-- Equator: brighter than the other latitudes, it is the spine. -->
+    <path d="M8 32h48" stroke="#ffb173" stroke-width="1.8" opacity="0.95"/>
+ </g>
+
+  <!-- Locator crosshair: the "you are here" of the mark, the element that
+       survives being scaled to 16px, and the second gaze target. -->
+ <g id="globe" stroke="#ffb173" stroke-linecap="round" stroke-width="2.6">
+    <path d="M32 24.5v5"/>
+    <path d="M32 34.5v5"/>
+    <path d="M24.5 32h5"/>
+    <path d="M34.5 32h5"/>
+    <circle cx="32" cy="32" r="2.5" fill="#ffb173"/>
+ </g>
+</svg>

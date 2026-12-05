@@ -1,0 +1,12 @@
+{
+  "name": "map-engine",
+  "version": "2.0.0",
+  "description": "Map Engine - high-performance geospatial mapping platform",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"static/tests/*.test.js\"",
+    "test:watch": "node --test --watch static/tests/",
+    "start": "python server.py"
+  },
+  "devDependencies": {}
+}

@@ -1,0 +1,21 @@
+import { launch, connect, setup, evaluate, waitFor, sleep } from './cdp-harness.mjs';
+const { cdp, sessionId } = (await launch(), await connect('http://127.0.0.1:8000/'));
+await setup(cdp, sessionId);
+await cdp.send('Page.bringToFront', {}, sessionId);
+await waitFor(cdp, sessionId, '!!(window.__mapEngineViewer && window.__mapEngineViewer.camera)', 45000);
+await sleep(9000);
+await waitFor(cdp, sessionId, '!!(window.__mapEngineViewer && window.__mapEngineViewer.camera)', 30000);
+await sleep(5000);
+const r = await evaluate(cdp, sessionId, `(() => { const b=document.getElementById('label-mode-btn'); const rr=b.getBoundingClientRect(); return {x:Math.round(rr.x+rr.width/2), y:Math.round(rr.y+rr.height/2), top:rr.top, left:rr.left, w:rr.width, h:rr.height, expanded:b.getAttribute('aria-expanded')}; })()`);
+console.log('btn rect', JSON.stringify(r));
+await cdp.send('Input.dispatchMouseEvent', { type:'mousePressed', x:r.x, y:r.y, button:'left', buttons:1, clickCount:1 }, sessionId);
+await cdp.send('Input.dispatchMouseEvent', { type:'mouseReleased', x:r.x, y:r.y, button:'left', buttons:0, clickCount:1 }, sessionId);
+await sleep(500);
+const after = await evaluate(cdp, sessionId, `(() => { const m=document.getElementById('label-mode-menu'); const b=document.getElementById('label-mode-btn'); return { hidden: m.classList.contains('hidden'), expanded: b.getAttribute('aria-expanded') }; })()`);
+console.log('after click', JSON.stringify(after));
+// Try clicking option directly via evaluate click()
+await evaluate(cdp, sessionId, `document.getElementById('label-mode-btn').click()`);
+await sleep(300);
+const after2 = await evaluate(cdp, sessionId, `(() => { const m=document.getElementById('label-mode-menu'); return { hidden: m.classList.contains('hidden') }; })()`);
+console.log('after .click()', JSON.stringify(after2));
+process.exit(0);

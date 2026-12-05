@@ -1,0 +1,78 @@
+file:///C:/Users/Zero/OneDrive/Desktop/PROJECTS/map_engine/tools/cdp-harness.mjs:53
+          reject(new Error(`timeout: ${method}`));
+                 ^
+
+Error: timeout: Runtime.evaluate
+    at Timeout._onTimeout (file:///C:/Users/Zero/OneDrive/Desktop/PROJECTS/map_engine/tools/cdp-harness.mjs:53:18)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+
+Node.js v24.18.0
+},
+  "controlPresent": true,
+  "menuOpen": true,
+  "modeAfterClick": {
+    "mode": "expanded",
+    "stored": "expanded",
+    "btn": "expanded",
+    "text": "More"
+  },
+  "expanded": {
+    "labels": 20,
+    "visible": 20,
+    "clusters": 3
+  },
+  "selected": {
+    "labels": 20,
+    "visible": 20,
+    "clusters": 3
+  },
+  "onDemand": {
+    "labels": 20,
+    "visible": 20,
+    "clusters": 3
+  },
+  "auto": {
+    "labels": 20,
+    "visible": 20,
+    "clusters": 3
+  },
+  "cluster": {
+    "x": 610,
+    "y": 196,
+    "count": "2 places"
+  },
+  "clusterZoom": {
+    "globe": false,
+    "s": 43.8571,
+    "span": 0.00269,
+    "token": 3,
+    "spanBefore": 0.00808,
+    "zoomedIn": true
+  },
+  "canvasBefore": [
+    1440,
+    844
+  ],
+  "fullscreen": {
+    "active": true,
+    "pressed": "true",
+    "label": "Exit fullscreen",
+    "canvas": [
+      1440,
+      900
+    ],
+    "screen": [
+      1920,
+      1080
+    ]
+  },
+  "fullscreenExit": {
+    "active": false,
+    "canvas": [
+      1440,
+      844
+    ],
+    "pressed": "false"
+  }
+}

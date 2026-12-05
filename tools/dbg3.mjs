@@ -1,0 +1,21 @@
+import { launch, connect, setup, evaluate, waitFor, sleep } from './cdp-harness.mjs';
+const { cdp, sessionId } = (await launch(), await connect('http://127.0.0.1:8000/'));
+await setup(cdp, sessionId);
+await cdp.send('Page.bringToFront', {}, sessionId);
+await waitFor(cdp, sessionId, '!!(window.__mapEngineViewer && window.__mapEngineViewer.camera)', 45000);
+await sleep(9000);
+await waitFor(cdp, sessionId, '!!(window.__mapEngineViewer && window.__mapEngineViewer.camera)', 30000);
+await sleep(8000);
+await sleep(8000);
+await evaluate(cdp, sessionId, `window.__mapEngineLabels.setMode('selected')`);
+await sleep(1000);
+let c = await evaluate(cdp, sessionId, `(() => { const v=window.__mapEngineViewer; const all=v.entities.values.filter(e=>e.label); return {labels:all.length, visible:all.filter(e=>e.label.show).length, mpp: window.__mapEngineLabels.mpp}; })()`);
+console.log('after setMode', JSON.stringify(c));
+// force apply
+console.log('pinned', await evaluate(cdp, sessionId, `window.__mapEngineLabels.pinned()`));
+console.log('policy', await evaluate(cdp, sessionId, `window.__mapEngineLabels.mode`));
+await evaluate(cdp, sessionId, `window.__mapEngineLabels.applyNow()`);
+await sleep(500);
+c = await evaluate(cdp, sessionId, `(() => { const v=window.__mapEngineViewer; const all=v.entities.values.filter(e=>e.label); return {labels:all.length, visible:all.filter(e=>e.label.show).length}; })()`);
+console.log('after applyNow', JSON.stringify(c));
+process.exit(0);

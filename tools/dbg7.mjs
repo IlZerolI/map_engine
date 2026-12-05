@@ -1,0 +1,23 @@
+import { launch, connect, setup, evaluate, waitFor, sleep } from './cdp-harness.mjs';
+const { cdp, sessionId } = (await launch(), await connect('http://127.0.0.1:8000/'));
+await setup(cdp, sessionId);
+await cdp.send('Page.bringToFront', {}, sessionId);
+await waitFor(cdp, sessionId, '!!(window.__mapEngineViewer && window.__mapEngineViewer.camera)', 45000);
+await sleep(9000);
+await waitFor(cdp, sessionId, '!!(window.__mapEngineViewer && window.__mapEngineViewer.camera)', 30000);
+await sleep(5000);
+const r = await evaluate(cdp, sessionId, `(() => { const b=document.getElementById('label-mode-btn'); const rr=b.getBoundingClientRect(); return {x:Math.round(rr.x+rr.width/2), y:Math.round(rr.y+rr.height/2), top:rr.top}; })()`);
+console.log('rect', JSON.stringify(r));
+await cdp.send('Input.dispatchMouseEvent', { type:'mousePressed', x:r.x, y:r.y, button:'left', buttons:1, clickCount:1 }, sessionId);
+await cdp.send('Input.dispatchMouseEvent', { type:'mouseReleased', x:r.x, y:r.y, button:'left', buttons:0, clickCount:1 }, sessionId);
+await sleep(400);
+const after = await evaluate(cdp, sessionId, `(() => { const m=document.getElementById('label-mode-menu'); const b=document.getElementById('label-mode-btn'); return { hidden: m.classList.contains('hidden'), expanded: b.getAttribute('aria-expanded') }; })()`);
+console.log('after click', JSON.stringify(after));
+// click an option
+const opt = await evaluate(cdp, sessionId, `(() => { const o=document.querySelector('[data-label-mode="expanded"]'); const r=o.getBoundingClientRect(); return {x:Math.round(r.x+r.width/2), y:Math.round(r.y+r.height/2)}; })()`);
+await cdp.send('Input.dispatchMouseEvent', { type:'mousePressed', x:opt.x, y:opt.y, button:'left', buttons:1, clickCount:1 }, sessionId);
+await cdp.send('Input.dispatchMouseEvent', { type:'mouseReleased', x:opt.x, y:opt.y, button:'left', buttons:0, clickCount:1 }, sessionId);
+await sleep(600);
+const mode = await evaluate(cdp, sessionId, `window.__mapEngineLabels.mode`);
+console.log('mode after', mode);
+process.exit(0);

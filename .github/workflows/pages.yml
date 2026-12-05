@@ -1,0 +1,91 @@
+name: Deploy static frontend to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Run frontend tests
+        run: npm test
+
+      - name: Prepare Pages artifact
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          MAP_ENGINE_API_BASE_URL: ${{ vars.MAP_ENGINE_API_BASE_URL }}
+        run: |
+          mkdir -p dist/static
+          cp -R static/. dist/static/
+          cp static/index.html dist/index.html
+          touch dist/.nojekyll
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const repositoryName = process.env.GITHUB_REPOSITORY.split('/')[1];
+          const staticPrefix = `/${repositoryName}/static/`;
+          const apiBaseUrl = (process.env.MAP_ENGINE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+          const escapedApiBaseUrl = apiBaseUrl.replace(/[&"<>]/g, (character) => ({
+            '&': '&amp;',
+            '"': '&quot;',
+            '<': '&lt;',
+            '>': '&gt;',
+          })[character]);
+          const indexPath = path.join('dist', 'index.html');
+          let index = fs.readFileSync(indexPath, 'utf8');
+
+          index = index.replace(
+            '</head>',
+            `  <meta name="map-engine-api-base" content="${escapedApiBaseUrl}">\n` +
+              `  <script src="${staticPrefix}js/apiBase.js"></script>\n</head>`,
+          );
+          fs.writeFileSync(indexPath, index);
+
+          function rewriteStaticPaths(directory) {
+            for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+              const entryPath = path.join(directory, entry.name);
+              if (entry.isDirectory()) {
+                rewriteStaticPaths(entryPath);
+              } else if (/\.(html|js|css)$/.test(entry.name)) {
+                const content = fs.readFileSync(entryPath, 'utf8');
+                fs.writeFileSync(
+                  entryPath,
+                  content.replace(/(?<![A-Za-z0-9._-])\/static\//g, staticPrefix),
+                );
+              }
+            }
+          }
+
+          rewriteStaticPaths('dist');
+          NODE
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

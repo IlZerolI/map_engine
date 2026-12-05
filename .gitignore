@@ -1,0 +1,55 @@
+# ─── Python ──────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# ─── Virtual environments ────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ─── Test / tooling caches ───────────────────────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# ─── Runtime tile cache (populated by data/satellite_provider.py) ────────────
+static/tiles/
+
+# ─── Satellite imagery pipeline output ───────────────────────────────────────
+data/satellite/source/
+data/satellite/processed/
+data/satellite/tiles/
+
+# ── Editor / OS noise ───────────────────────────────────────────────────────
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ─── Local scratch / logs ────────────────────────────────────────────────────
+*.log
+*.zip
+*.bak
+.cache/
+.freebuff/
+.vscode/settings.json

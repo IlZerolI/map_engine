@@ -1,0 +1,21 @@
+import { launch, connect, setup, evaluate, waitFor, sleep } from './cdp-harness.mjs';
+const { cdp, sessionId } = (await launch(), await connect('http://127.0.0.1:8000/'));
+await setup(cdp, sessionId);
+await cdp.send('Page.bringToFront', {}, sessionId);
+await waitFor(cdp, sessionId, '!!(window.__mapEngineViewer && window.__mapEngineViewer.camera)', 45000);
+await sleep(9000);
+await waitFor(cdp, sessionId, '!!(window.__mapEngineViewer && window.__mapEngineViewer.camera)', 30000);
+await sleep(8000);
+function countVisible() { return evaluate(cdp, sessionId, `(() => { const v=window.__mapEngineViewer; const t=Cesium.JulianDate.now(); return v.entities.values.filter(e=>e.label).filter(e=>{const s=e.label.show; return (typeof s==='boolean')?s:(s&&typeof s.getValue==='function'?s.getValue(t):!!s);}).length; })()`); }
+console.log('before', await countVisible());
+await evaluate(cdp, sessionId, `window.__mapEngineLabels.setMode('selected')`);
+await sleep(2000);
+await evaluate(cdp, sessionId, `window.__mapEngineLabels.applyNow()`);
+await sleep(1000);
+console.log('after selected+apply', await countVisible());
+await evaluate(cdp, sessionId, `window.__mapEngineLabels.setMode('auto')`);
+await sleep(2000);
+await evaluate(cdp, sessionId, `window.__mapEngineLabels.applyNow()`);
+await sleep(1000);
+console.log('after auto+apply', await countVisible());
+process.exit(0);

@@ -1,0 +1,207 @@
+{
+  "info": {
+    "visibility": "visible",
+    "viewport": [
+      1440,
+      900
+    ],
+    "dpr": 1,
+    "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "entities": 22,
+    "imagery": 1
+  },
+  "views": [
+    {
+      "name": "10-world",
+      "alt": 12000000,
+      "pitch": -90,
+      "tileMs": 23,
+      "tilesLoaded": true,
+      "tileRequests": 16,
+      "uniqueTileRequests": 16,
+      "duplicateTileRequests": 0,
+      "total": 0,
+      "clusters": 0,
+      "singles": 0,
+      "labelsVisible": 0,
+      "clusterCounts": [],
+      "fps": {
+        "frames": 62,
+        "fps": 7.8,
+        "p50": 117.1,
+        "p95": 166.5,
+        "max": 266.8,
+        "over33ms": 62,
+        "over50ms": 62
+      },
+      "screenshot": "C:\\Users\\Zero\\OneDrive\\Desktop\\PROJECTS\\map_engine\\screenshots\\10-world.png",
+      "initialTileState": {
+        "ready": true,
+        "pending": 0
+      }
+    },
+    {
+      "name": "11-country",
+      "alt": 700000,
+      "pitch": -90,
+      "tileMs": 19,
+      "tilesLoaded": true,
+      "tileRequests": 31,
+      "uniqueTileRequests": 31,
+      "duplicateTileRequests": 0,
+      "total": 0,
+      "clusters": 0,
+      "singles": 0,
+      "labelsVisible": 0,
+      "clusterCounts": [],
+      "fps": {
+        "frames": 92,
+        "fps": 11.7,
+        "p50": 83.5,
+        "p95": 116.7,
+        "max": 116.9,
+        "over33ms": 92,
+        "over50ms": 92
+      },
+      "screenshot": "C:\\Users\\Zero\\OneDrive\\Desktop\\PROJECTS\\map_engine\\screenshots\\11-country.png",
+      "initialTileState": {
+        "ready": true,
+        "pending": 0
+      }
+    },
+    {
+      "name": "12-city",
+      "alt": 14000,
+      "pitch": -90,
+      "tileMs": 13,
+      "tilesLoaded": true,
+      "tileRequests": 22,
+      "uniqueTileRequests": 22,
+      "duplicateTileRequests": 0,
+      "total": 1,
+      "clusters": 1,
+      "singles": 0,
+      "labelsVisible": 0,
+      "clusterCounts": [
+        30
+      ],
+      "fps": {
+        "frames": 39,
+        "fps": 5.1,
+        "p50": 199.9,
+        "p95": 283.6,
+        "max": 367.3,
+        "over33ms": 38,
+        "over50ms": 38
+      },
+      "screenshot": "C:\\Users\\Zero\\OneDrive\\Desktop\\PROJECTS\\map_engine\\screenshots\\12-city.png",
+      "initialTileState": {
+        "ready": true,
+        "pending": 0
+      }
+    },
+    {
+      "name": "13-dense",
+      "alt": 3000,
+      "pitch": -90,
+      "tileMs": 24,
+      "tilesLoaded": true,
+      "tileRequests": 34,
+      "uniqueTileRequests": 34,
+      "duplicateTileRequests": 0,
+      "total": 1,
+      "clusters": 1,
+      "singles": 0,
+      "labelsVisible": 0,
+      "clusterCounts": [
+        30
+      ],
+      "fps": {
+        "frames": 40,
+        "fps": 5.1,
+        "p50": 183.7,
+        "p95": 283.4,
+        "max": 433.8,
+        "over33ms": 40,
+        "over50ms": 40
+      },
+      "screenshot": "C:\\Users\\Zero\\OneDrive\\Desktop\\PROJECTS\\map_engine\\screenshots\\13-dense.png",
+      "initialTileState": {
+        "ready": true,
+        "pending": 0
+      }
+    },
+    {
+      "name": "14-street",
+      "alt": 500,
+      "pitch": -55,
+      "tileMs": 22,
+      "tilesLoaded": true,
+      "tileRequests": 28,
+      "uniqueTileRequests": 28,
+      "duplicateTileRequests": 0,
+      "total": 19,
+      "clusters": 5,
+      "singles": 14,
+      "labelsVisible": 14,
+      "clusterCounts": [
+        7,
+        3,
+        2,
+        2,
+        2
+      ],
+      "fps": {
+        "frames": 42,
+        "fps": 5.3,
+        "p50": 183.4,
+        "p95": 250.1,
+        "max": 350.3,
+        "over33ms": 42,
+        "over50ms": 42
+      },
+      "screenshot": "C:\\Users\\Zero\\OneDrive\\Desktop\\PROJECTS\\map_engine\\screenshots\\14-street.png",
+      "initialTileState": {
+        "ready": true,
+        "pending": 0
+      }
+    },
+    {
+      "name": "15-london-city",
+      "alt": 14000,
+      "pitch": -90,
+      "tileMs": 25,
+      "tilesLoaded": true,
+      "tileRequests": 21,
+      "uniqueTileRequests": 21,
+      "duplicateTileRequests": 0,
+      "total": 1,
+      "clusters": 1,
+      "singles": 0,
+      "labelsVisible": 0,
+      "clusterCounts": [
+        30
+      ],
+      "fps": {
+        "frames": 38,
+        "fps": 4.9,
+        "p50": 200,
+        "p95": 267,
+        "max": 466.8,
+        "over33ms": 38,
+        "over50ms": 38
+      },
+      "screenshot": "C:\\Users\\Zero\\OneDrive\\Desktop\\PROJECTS\\map_engine\\screenshots\\15-london-city.png",
+      "initialTileState": {
+        "ready": true,
+        "pending": 0
+      }
+    }
+  ],
+  "markerCost": {
+    "withMarkersMs": 198.2,
+    "withoutMarkersMs": 187.38,
+    "markerEntities": 1
+  }
+}
