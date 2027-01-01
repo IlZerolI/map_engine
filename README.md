@@ -54,9 +54,9 @@ python -m pytest tests/ -v      # Python tests
 
 ### Environment variables
 
-- `PORT` / `MAP_ENGINE_PORT` — listen port (default 8000).
-- `MAP_ENGINE_HOST` — bind host (default 127.0.0.1).
-- `MAP_ENGINE_ALLOWED_ORIGINS` — comma-separated CORS origins.
+- `PORT` / `MAP_ENGINE_PORT`  -  listen port (default 8000).
+- `MAP_ENGINE_HOST`  -  bind host (default 127.0.0.1).
+- `MAP_ENGINE_ALLOWED_ORIGINS`  -  comma-separated CORS origins.
 
 ## GitHub Pages
 
